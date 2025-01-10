@@ -18,7 +18,16 @@ instance Show Item where
 data Mob = Mummy 
          | Skeleton Item
          | Witch (Maybe Item)
-         deriving (Eq, Show)
+         deriving (Eq)
+
+instance Show Mob where
+    show Mummy = "mummy"
+    show (Skeleton Sword) = "dead knight"
+    show (Skeleton Bow) = "doomed archer"
+    show (Skeleton item) = "skeleton holding a " ++ (show item)
+    show (Witch Nothing) = "witch"
+    show (Witch (Just MagicWand)) = "sorceress"
+    show (Witch (Just item)) = "witch holding a " ++ (show item)
 
 createMummy :: Mob -- a Mummy
 createMummy = Mummy
@@ -34,3 +43,17 @@ createWitch = (Witch Nothing)
 
 createSorceress :: Mob -- a Witch holding a MagicWand
 createSorceress = (Witch (Just MagicWand))
+
+create :: String -> Maybe Mob
+create "mummy" = (Just createMummy)
+create "doomed archer" = (Just createArcher)
+create "dead knight" = (Just createKnight)
+create "witch" = (Just createWitch)
+create "sorceress" = (Just createSorceress)
+create _ = Nothing
+
+equip :: Item -> Mob -> Maybe Mob
+equip _ Mummy = Nothing
+equip item (Witch _)  = (Just (Witch (Just item)))
+equip item (Skeleton _)  = (Just (Skeleton item))
+
