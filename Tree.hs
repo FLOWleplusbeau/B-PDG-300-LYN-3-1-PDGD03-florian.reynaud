@@ -7,7 +7,7 @@
 
 data Tree a = Empty
             | Node (Tree a) a (Tree a)
-            deriving (Show, Functor)
+            deriving (Show)
 
 addInTree :: Ord a => a -> Tree a -> Tree a
 addInTree x Empty = Node Empty x Empty
