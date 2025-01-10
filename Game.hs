@@ -15,6 +15,13 @@ instance Show Item where
 
 
 -- Step 1
+class HasItem a where
+    getItem :: a -> (Maybe Item)
+    hasItem :: a -> Bool
+    hasItem a = case getItem a of
+        Just _ -> True
+        Nothing -> False
+
 data Mob = Mummy 
          | Skeleton Item
          | Witch (Maybe Item)
@@ -28,6 +35,12 @@ instance Show Mob where
     show (Witch Nothing) = "witch"
     show (Witch (Just MagicWand)) = "sorceress"
     show (Witch (Just item)) = "witch holding a " ++ (show item)
+
+instance HasItem Mob where
+    getItem Mummy = Nothing
+    getItem (Skeleton item) = (Just item)
+    getItem (Witch (Just item)) = (Just item)
+    getItem _ = Nothing
 
 createMummy :: Mob -- a Mummy
 createMummy = Mummy
