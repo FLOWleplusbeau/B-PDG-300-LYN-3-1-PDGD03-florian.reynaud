@@ -7,11 +7,15 @@
 
 data Tree a = Empty
             | Node (Tree a) a (Tree a)
+            deriving (Show, Functor)
 
+addInTree :: Ord a => a -> Tree a -> Tree a
+addInTree x Empty = Node Empty x Empty
+addInTree x1 (Node left x2 right)
+    | x1 < x2 = (Node (addInTree x1 left) x2 right)
+    | otherwise = (Node left x2 (addInTree x1 right))
 
-instance Show a => Show (Tree a) where
-    show Empty = "Empty"
-    show (Node Empty x Empty) = "Node Empty "  ++ show x ++ " Empty" 
-    show (Node Empty x right) = "Node Empty " ++ show x ++ " (" ++ show right ++ ")" 
-    show (Node left x Empty) = "Node" ++ " (" ++ show left ++ ")"  ++ show x ++ " Empty" 
-    show (Node left x right) = "Node (" ++ show left ++ ") " ++ show x ++ " (" ++ show right ++ ")" 
+listToTree :: Ord a => [a] -> Tree a
+listToTree [] = Empty
+listToTree arr = foldr addInTree Empty arr
+
