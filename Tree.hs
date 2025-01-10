@@ -9,6 +9,10 @@ data Tree a = Empty
             | Node (Tree a) a (Tree a)
             deriving (Show)
 
+instance Functor Tree where
+    fmap _ Empty = Empty
+    fmap f (Node left value right) = (Node (fmap f left) (f value) (fmap f right))
+
 addInTree :: Ord a => a -> Tree a -> Tree a
 addInTree x Empty = Node Empty x Empty
 addInTree x1 (Node left x2 right)
