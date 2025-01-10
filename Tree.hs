@@ -16,6 +16,11 @@ addInTree x1 (Node left x2 right)
     | otherwise = (Node left x2 (addInTree x1 right))
 
 listToTree :: Ord a => [a] -> Tree a
-listToTree [] = Empty
 listToTree arr = foldr addInTree Empty arr
 
+treeToList :: Tree a -> [a]
+treeToList Empty = []
+treeToList (Node left val right) = treeToList left ++ [val] ++ treeToList right
+
+treeSort :: Ord a => [a] -> [a]
+treeSort arr = treeToList (listToTree arr)
